@@ -19,6 +19,7 @@ set(THREADS_PREFER_PTHREAD_FLAG ON)
 add_project_dependency(Threads REQUIRED)
 
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${PROJECT_SOURCE_DIR}/CMakeModules)
+set(MTSDK_PREFIX ${CMAKE_INSTALL_PREFIX}/mtsdk CACHE STRING "Path for MTSDK installation")
 find_package(mtsdk REQUIRED COMPONENTS xstypes)
 if(NOT ${mtsdk_FOUND})
   message(FATAL_ERROR "MTSDK not found. Please install it manually according to the instructions provided in the README: https://github.com/arntanguy/xsens_streaming")
