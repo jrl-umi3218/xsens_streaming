@@ -60,7 +60,7 @@ jobs:
       with:
         compiler: ${{ matrix.compiler }}
         build-type: ${{ matrix.build-type }}
-        options: -DMTSDK_PREFIX=/usr/local/xsens
+        options: -DMTSDK_PREFIX=/usr/local/xsens -DPYTHON_BINDING=${{ matrix.os == 'ubuntu-22.04' && 'ON' || 'OFF' }}
   check:
     if: always()
     name: check-build
