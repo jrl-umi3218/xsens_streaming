@@ -60,7 +60,7 @@ jobs:
       with:
         compiler: ${{ matrix.compiler }}
         build-type: ${{ matrix.build-type }}
-        cmake-args: -DMTSDK_PREFIX=/usr/local/xsens
+        options: -DMTSDK_PREFIX=/usr/local/xsens
   check:
     if: always()
     name: check-build
