@@ -7,9 +7,6 @@ on:
   pull_request:
     branches:
       - '**'
-  schedule:
-    # Run on Sunday, Tuesday and Thursday nights
-    - cron: '0 23 * * 0,1,4'
 
 jobs:
 
@@ -17,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-20.04, ubuntu-22.04] # [macos-latest, windows-latest]
+        os: [ubuntu-22.04,ubuntu-24.04,ubuntu-26.04] # [macos-latest, windows-latest]
         build-type: [RelWithDebInfo]
         compiler: [gcc, clang]
     runs-on: ${{ matrix.os }}
@@ -63,3 +60,15 @@ jobs:
       with:
         compiler: ${{ matrix.compiler }}
         build-type: ${{ matrix.build-type }}
+        cmake-args: -DMTSDK_PREFIX=/usr/local/xsens
+  check:
+    if: always()
+    name: check-build
+    runs-on: ubuntu-latest
+    needs:
+      - build
+    steps:
+      - uses: re-actors/alls-green@release/v1
+        with:
+          jobs: ${{ toJSON(needs) }}
+          allowed-skips: build # accept skipped builds as success
