@@ -38,10 +38,10 @@ if(PYTHON_BINDING)
   include(${JRL_CMAKE_MODULES}/cython/cython.cmake)
 endif()
 
-project(${PROJECT_NAME} 
+project(${PROJECT_NAME}
   LANGUAGES C CXX
   VERSION ${PROJECT_VERSION}
-  HOMEPAGE_URL "https://github.com/jrl-umi3218/xsens_streaming" 
+  HOMEPAGE_URL "https://github.com/jrl-umi3218/xsens_streaming"
 )
 
 find_package(Boost REQUIRED COMPONENTS program_options)
