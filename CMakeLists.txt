@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
 set(PROJECT_NAME xsens_streaming)
 set(PROJECT_DESCRIPTION xsens_streaming)
-set(PROJECT_VERSION 1.0.0)
+set(PROJECT_VERSION 1.0.1)
 set(PROJECT_URL https://github.com/jrl-umi3218/xsens_streaming)
 set(PROJECT_DEBUG_POSTFIX "_d")
 set(PROJECT_USE_CMAKE_EXPORT TRUE)
