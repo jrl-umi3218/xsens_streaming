@@ -3,7 +3,7 @@ name: CI of xsens_streaming
 on:
   push:
     branches:
-      - '**'
+      - 'main'
   pull_request:
     branches:
       - '**'
@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04,ubuntu-24.04,ubuntu-26.04] # [macos-latest, windows-latest]
+        os: [ubuntu-22.04, ubuntu-24.04, ubuntu-26.04] # [macos-latest, windows-latest]
         build-type: [RelWithDebInfo]
         compiler: [gcc, clang]
     runs-on: ${{ matrix.os }}
